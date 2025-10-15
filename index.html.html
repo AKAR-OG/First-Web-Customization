@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bloxd.io Tournament Announcements</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #121212, #1e1e1e);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(90deg, #4b6cb7, #182848);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      letter-spacing: 2px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00f2ff, 0 0 20px #00f2ff; }
+      to { text-shadow: 0 0 25px #00f2ff, 0 0 50px #00f2ff; }
+    }
+
+    .announcement-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 50px 20px;
+    }
+
+    .card {
+      background: #222;
+      border-radius: 15px;
+      padding: 25px;
+      width: 320px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: #2b2b2b;
+    }
+
+    .card h2 {
+      color: #00f2ff;
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+    }
+
+    .card p {
+      color: #ccc;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    button {
+      background: #00f2ff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      color: black;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00aaff;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .card {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>⚔️ Bloxd.io Tournament Announcements ⚔️</h1>
+    <p>Stay updated with all upcoming and past tournaments!</p>
+  </header>
+
+  <section class="announcement-section" id="tournamentList">
+    <!-- Tournaments will appear here -->
+  </section>
+
+  <footer>
+    <p>Made with ❤️ by AKAR_TOURNAMENTS</p>
+  </footer>
+
+  <script>
+    const tournaments = [
+      {
+        title: "Winter PvP Championship",
+        description: "Join the frosty fight! Winner gets a custom rank and Discord Nitro rewards.",
+        date: "December 10, 2025",
+        link: "https://discord.gg/example"
+      },
+      {
+        title: "1v1 Duel Madness",
+        description: "Fast-paced duels with leaderboard tracking and daily matches!",
+        date: "November 20, 2025",
+        link: "https://discord.gg/example"
+      },
+      {
+        title: "Halloween Rush Event",
+        description: "Special spooky-themed PvP event with prizes and costume skins!",
+        date: "October 31, 2025",
+        link: "https://discord.gg/example"
+      }
+    ];
+
+    const container = document.getElementById('tournamentList');
+
+    tournaments.forEach(t => {
+      const card = document.createElement('div');
+      card.classList.add('card');
+      card.innerHTML = `
+        <h2>${t.title}</h2>
+        <p><strong>Date:</strong> ${t.date}</p>
+        <p>${t.description}</p>
+        <a href="${t.link}" target="_blank"><button>Join Discord</button></a>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
